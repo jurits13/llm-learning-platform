@@ -1,6 +1,5 @@
 package ee.ut.jurits13.backend.llm;
 
-import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 

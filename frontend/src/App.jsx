@@ -1,6 +1,5 @@
 import {useEffect, useState} from 'react'
 import axios from 'axios'
-import './App.css'
 
 const api = axios.create({
     baseURL: '',
@@ -130,7 +129,7 @@ function App() {
     return (
         <div className="app">
             <div className="container">
-                <h1>LLM Learning Coach</h1>
+                <h1>LLM Learning Platform</h1>
                 <p className="subtitle">
                     Web development learning support with coaching-style LLM responses
                 </p>
@@ -273,14 +272,6 @@ function App() {
                                         <div className="message-content whitespace">
                                             {msg.content}
                                         </div>
-
-                                        {false && msg.role === 'COACH' && (
-                                            <div className="message-meta">
-                                                <span>Model: {msg.llmModel || '-'}</span>
-                                                <span>Prompt: {msg.promptVersion || '-'}</span>
-                                                <span>Policy: {msg.policyReason || '-'}</span>
-                                            </div>
-                                        )}
                                     </div>
                                 ))}
 
