@@ -152,13 +152,26 @@ http://localhost:5173
 ```
 
 ## Database
-The project currently uses an H2 file-based database for prototype development:
 
-```properties
-spring.datasource.url=jdbc:h2:file:./data/llmplatform
+The project uses an H2 file-based database for development. By default it is stored in your home directory, so it is the same database no matter which folder you start the backend from:
+
+```text
+~/.llm-learning-platform/data/llmplatform.mv.db
 ```
 
-The H2 console is enabled only in the `dev` profile.
+To store it somewhere else, set `APP_DATA_DIR` to an absolute folder path:
+
+```bash
+APP_DATA_DIR=/tmp/llm-data ./mvnw spring-boot:run
+```
+
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `APP_DATA_DIR` | No | `~/.llm-learning-platform/data` | Folder for the H2 database file |
+
+To start with an empty database, stop the backend and delete that folder.
+
+The H2 console is available at `http://localhost:8080/h2-console` in the `dev` profile only. Log in with JDBC URL `jdbc:h2:file:~/.llm-learning-platform/data/llmplatform`, user `sa` and an empty password.
 
 ## OpenAI Configuration
 The real LLM integration is enabled with the `openai` Spring profile.
