@@ -30,5 +30,8 @@ replay_pid*
 
 .DS_Store
 
-backend/data/
+data/
 backend/test-output.txt
+
+*.mv.db
+*.trace.db
